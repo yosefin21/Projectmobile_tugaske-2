@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/page/beranda_page.dart';
-import 'package:flutter_application_1/page/profile_page.dart';
-import 'package:flutter_application_1/page/pertemuan_page.dart';
+import 'package:flutter_application_1/page/pertemuan5_page.dart';
+import 'package:flutter_application_1/page/profile_page.dart' as profile;
+import 'package:flutter_application_1/page/pertemuan6_page.dart' as p6;
 import 'package:salomon_bottom_bar/salomon_bottom_bar.dart';
 
 void main() {
@@ -14,12 +15,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  final List<Widget> page = [
-    BerandaPage(),
-    PertemuanPage(),
-    ProfilePage()
-  ];
-
+  final List<Widget> page = [BerandaPage(), PertemuanPage(), profile.ProfilePage()];
   int currentPage = 0;
 
   @override

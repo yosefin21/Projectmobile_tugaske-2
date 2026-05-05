@@ -1,111 +1,113 @@
-import 'package:cherry_toast/cherry_toast.dart';
 import 'package:flutter/material.dart';
-import 'package:simple_alert_dialog/simple_alert_dialog.dart';
+import 'package:flutter_application_1/page/pertemuan5_page.dart';
+import 'package:flutter_application_1/page/pertemuan6_page.dart';
+import 'package:flutter_application_1/page/pertemuan7_page.dart';
 
-class BerandaPage extends StatefulWidget {
-  const BerandaPage({super.key});
+class BerandaPage extends StatelessWidget {
+  const BerandaPage({Key? key}) : super(key: key);
 
-  @override
-  State<BerandaPage> createState() => _BerandaPage();
-}
+  // WIDGET MENU
+  Widget buildMenu(
+    BuildContext context,
+    String title,
+    IconData icon,
+    Color color,
+    Widget page,
+  ) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(20),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => page),
+        );
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x33000000),
+              blurRadius: 8,
+              offset: Offset(2, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CircleAvatar(
+              radius: 28,
+              backgroundColor: color.withValues(alpha: 0.15),
+              child: Icon(icon, color: color, size: 28),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              title,
+              style: const TextStyle(
+                fontWeight: FontWeight.w500,
+                fontSize: 14,
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
 
-class _BerandaPage extends State<BerandaPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF5F6FA),
       appBar: AppBar(
-        backgroundColor: Colors.blueAccent,
-        title: Text("Pertemuan 4"),
+        title: const Text("Beranda"),
+        centerTitle: true,
+        backgroundColor: Colors.blue,
+        elevation: 0,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            bottom: Radius.circular(25),
+          ),
+        ),
       ),
-      body: Center(
-        child: Column(
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: GridView.count(
+          crossAxisCount: 2,
+          crossAxisSpacing: 15,
+          mainAxisSpacing: 15,
           children: [
-
-            SizedBox(height: 10),
-            InkWell(
-              onTap: () {
-                SimpleAlertDialog.show(
-                  context,
-                  assetImagepath: AnimatedImage.confirm,
-                  buttonsColor: Colors.green,
-                  title: AlertTitleText("Apakah kamu yakin?"),
-                  content: AlertContentText("Apakah kamu ingin menambahkan data"),
-                  onConfirmButtonPressed: (ctx) {
-                    CherryToast.success(
-                      inheritThemeColors: true,
-                      title: Text("Berhasil menambahkan data!"),
-                      borderRadius: 9,
-                    ).show(context);
-                    Navigator.pop(context);
-                  },
-                );
-              },
-              child: Container(
-                padding: EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Colors.green,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text("Submit", style: TextStyle(color: Colors.white)),
-              ),
+            buildMenu(
+              context,
+              "Pertemuan 5",
+              Icons.menu_book,
+              Colors.blue,
+              const PertemuanPage(),
             ),
 
-            SizedBox(height: 10),
-            InkWell(
-              onTap: () {
-                SimpleAlertDialog.show(
-                  context,
-                  assetImagepath: AnimatedImage.warning,
-                  buttonsColor: Colors.green,
-                  title: AlertTitleText("Apakah kamu yakin?"),
-                  content: AlertContentText("Apakah kamu ingin menghapus data"),
-                  onConfirmButtonPressed: (ctx) {
-                    CherryToast.success(
-                      inheritThemeColors: true,
-                      title: Text("Berhasil menghapus data!"),
-                      borderRadius: 9,
-                    ).show(context);
-                    Navigator.pop(context);
-                  },
-                );
-              },
-              child: Container(
-                padding: EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Colors.red,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text("Delete", style: TextStyle(color: Colors.white)),
-              ),
+            buildMenu(
+              context,
+              "Pertemuan 6",
+              Icons.menu_book,
+              Colors.green,
+              const Pertemuan6Page(),
             ),
 
-            SizedBox(height: 10),
-            InkWell(
-              onTap: () {
-                showDialog(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    title: Text("AlertDialog"),
-                    content: Text("Ini AlertDialog"),
-                    actions: [
-                      TextButton(
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                        },
-                        child: Text("Tutup"),
-                      ),
-                    ],
-                  ),
-                );
-              },
-              child: Container(
-                padding: EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Colors.grey,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text("Show Dialog", style: TextStyle(color: Colors.white)),
-              ),
+            buildMenu(
+              context,
+              "Pertemuan 7",
+              Icons.menu_book,
+              Colors.orange,
+              const RadiobuttonPage(),
+            ),
+
+            buildMenu(
+              context,
+              "Pertemuan 8",
+              Icons.menu_book,
+              Colors.purple,
+              const Placeholder(),
             ),
           ],
         ),

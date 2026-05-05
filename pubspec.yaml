@@ -15,6 +15,7 @@ dependencies:
   simple_alert_dialog: ^1.0.1
   salomon_bottom_bar: ^3.3.2
   cupertino_icons: ^1.0.8
+  image_picker: ^1.0.7
 
 dev_dependencies:
   flutter_test:
